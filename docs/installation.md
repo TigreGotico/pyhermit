@@ -4,7 +4,7 @@ Get PyHermit running on your system in under 5 minutes.
 
 ## Requirements
 
-- Python 3.10 or later.
+- Python 3.11 or later.
 - pip (the Python package manager).
 - No Java or other external dependencies.
 
@@ -94,7 +94,7 @@ pip install --force-reinstall hermit-reasoner
 If you have several Python versions installed, target the one you want.
 
 ```bash
-python3.10 -m pip install hermit-reasoner
+python3.11 -m pip install hermit-reasoner
 ```
 
 ### The problem persists

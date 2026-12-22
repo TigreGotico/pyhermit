@@ -5,4 +5,3 @@ prune docs
 prune examples
 prune scripts
 prune .github
-exclude uv.lock
