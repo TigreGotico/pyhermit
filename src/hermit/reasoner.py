@@ -186,11 +186,11 @@ class Reasoner:
 
             monitor = Timer()
         elif configuration.tableau_monitor_type.value == "DEBUGGER_HISTORY_ON":
-            from hermit.debugger.debugger import Debugger  # type: ignore[import-untyped, unused-ignore]
+            from hermit.debugger.debugger import Debugger  # type: ignore[import-not-found]  # pyhermit#9
 
             monitor = Debugger(None, True)
         elif configuration.tableau_monitor_type.value == "DEBUGGER_NO_HISTORY":
-            from hermit.debugger.debugger import Debugger  # type: ignore[import-untyped, unused-ignore]
+            from hermit.debugger.debugger import Debugger
 
             monitor = Debugger(None, False)
 

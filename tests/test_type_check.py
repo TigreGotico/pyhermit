@@ -9,7 +9,6 @@ import pytest
 pytest.importorskip("mypy")
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="pyhermit#10")
 def test_mypy_strict_passes_on_src() -> None:
     root = Path(__file__).resolve().parents[1]
     result = subprocess.run(
