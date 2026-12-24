@@ -461,22 +461,22 @@ class _OWLNumericLiteralInterface(OWLLiteral):
 
     def __lt__(self, other):
         if type(other) is type(self) and not isinstance(self._v, FloatSpecialValue):
-            return self._v < other._v
+            return self._v < other._v  # type: ignore[operator]  # pyhermit#12
         return False
 
     def __gt__(self, other):
         if type(other) is type(self) and not isinstance(self._v, FloatSpecialValue):
-            return self._v > other._v
+            return self._v > other._v  # type: ignore[operator]  # pyhermit#12
         return False
 
     def __le__(self, other):
         if type(other) is type(self) and not isinstance(self._v, FloatSpecialValue):
-            return self._v <= other._v
+            return self._v <= other._v  # type: ignore[operator]  # pyhermit#12
         return False
 
     def __ge__(self, other):
         if type(other) is type(self) and not isinstance(self._v, FloatSpecialValue):
-            return self._v >= other._v
+            return self._v >= other._v  # type: ignore[operator]  # pyhermit#12
         return False
 
     def __hash__(self):
@@ -705,7 +705,8 @@ class _OWLLiteralImplString(OWLLiteral):
 
 class _OWLLiteralBasicsInterface(OWLLiteral):
     __slots__ = '_v', '_type'
-    _v: datetime | date | time | timedelta | tuple[Any, ...] | int
+    # The subclasses declare the value types. Each literal class parses its lexical form into one Python type.
+    _v: Any
     _type: OWLDatatype
 
     def __eq__(self, other):
